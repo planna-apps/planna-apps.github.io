@@ -3,36 +3,168 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="PLAN N/A — アプリケーションの企画・設計・開発。">
 <title>PLAN N/A</title>
-<meta name="description" content="PLAN N/Aのアプリ一覧。">
-<link rel="stylesheet" href="style.css">
+<style>
+:root {
+  --paper: #fff;
+  --ink: #161616;
+  --accent: #161616;
+  --motion: .75s;
+  color-scheme: light;
+  font-family: Arial, Helvetica, "Hiragino Sans", "Yu Gothic", sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  transition: background-color var(--motion) cubic-bezier(.22,1,.36,1), color .6s ease;
+  -webkit-text-size-adjust: 100%;
+}
+.site {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: clamp(14px, 2.2vw, 40px);
+  display: flex;
+  flex-direction: column;
+}
+main { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; min-width: 0; }
+.brand { container-type: inline-size; }
+.wordmark {
+  margin: 0;
+  width: max-content;
+  max-width: none;
+  font-size: 18cqw;
+  font-weight: 800;
+  line-height: .98;
+  letter-spacing: -.075em;
+  white-space: nowrap;
+}
+a, button { color: inherit; }
+a { text-decoration: none; }
+button { font: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+a[href]:hover, button:hover { text-decoration: underline; text-underline-offset: .18em; }
+.wordmark a[href]:hover { color: var(--accent); text-decoration-thickness: .035em; text-underline-offset: .055em; }
+a:not([href]) { cursor: default; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.index {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px .65em;
+  list-style: none;
+  margin: clamp(12px, 1.5vw, 25px) 0 0;
+  padding: 0;
+  font-size: clamp(14px, 1.2vw, 19px);
+  line-height: 1.6;
+}
+.entry { display: inline-flex; align-items: baseline; gap: .55em; white-space: nowrap; max-width: 100%; }
+.entry::after { content: "|"; opacity: .45; margin-left: .2em; }
+.app-name { font-weight: 500; min-height: 44px; }
+.app-name[aria-pressed="true"] { text-decoration: underline; text-underline-offset: .22em; }
+.destinations { display: inline-flex; align-items: center; font-weight: 500; }
+.destinations a { display: inline-flex; min-width: 24px; min-height: 44px; align-items: center; justify-content: center; }
+.destinations a[href]:hover { color: var(--accent); }
+.destinations a[aria-disabled="true"] { opacity: .62; }
+body[data-show-unreleased="false"] .entry[data-released="false"] { display: none; }
+.detail { min-height: 4.5em; font-size: clamp(12px, 1.05vw, 15px); line-height: 1.7; padding-top: 3px; overflow-wrap: anywhere; }
+.detail p { margin: 0; }
+footer { display: flex; align-items: baseline; justify-content: space-between; gap: 10px 24px; flex-wrap: wrap; padding-top: 18px; font-size: 11px; line-height: 1.7; }
+footer nav { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 9px; }
+footer a { padding: 5px 0; }
+footer small { font-size: inherit; }
+@media (max-width: 540px) {
+  .site { padding: 14px; }
+  .index { gap: 0 8px; }
+  .entry { gap: .35em; }
+  .destinations a { min-width: 30px; }
+  footer { font-size: 11px; }
+  .detail { min-height: 5em; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+</style>
 </head>
-<body>
+<!-- true = 開発中のアプリも表示（現状はデザイン確認用）。false = リリース済みだけ表示。 -->
+<body data-show-unreleased="true">
 <div class="site">
-<header><h1 class="wordmark">PLAN N/A</h1></header>
-<main aria-label="アプリ一覧" class="apps">
-<!-- リリース順に article を追加。公開前の製品は本番サイトでは非掲載。 -->
-<article class="banner nari" id="nari">
-  <h2><span class="number">01-</span>nari.</h2>
-  <p>ギターのコードを探す、作る、残す。</p>
-  <div class="links" aria-label="nari. 関連リンク">
-    <span class="pending">note（準備中）</span>
-    <span class="pending">App Store（準備中）</span>
-  </div>
-</article>
-<article class="banner yakanhikou" id="yakanhikou">
-  <h2><span class="number">02-</span>yakanhikou.</h2>
-  <p>夜更かしのためのインターネット探索。</p>
-  <div class="links" aria-label="yakanhikou. 関連リンク">
-    <span class="pending">note（準備中）</span>
-    <span class="pending">App Store（準備中）</span>
-  </div>
-</article>
-</main>
-<footer aria-label="サイト情報">
-  <nav aria-label="サポート・法務情報"><a href="support.html">Contact</a><a href="privacy.html">Privacy Policy</a><a href="licenses.html">Licenses</a></nav>
-  <small>© PLAN N/A</small>
-</footer>
+  <main>
+    <header class="brand">
+      <!-- URL確定後、各 a タグに href="実際のURL" を追加。 -->
+      <h1 class="wordmark" aria-label="PLAN N/A">PLAN <a data-destination="PLAN N/A 公式note" aria-label="PLAN N/A 公式note" title="公式note（準備中）">N</a>/<a data-destination="PLAN N/A App Storeデベロッパーページ" aria-label="PLAN N/A App Storeデベロッパーページ" title="App Storeデベロッパーページ（準備中）">A</a></h1>
+    </header>
+    <ul class="index" aria-label="アプリ一覧">
+      <!-- アプリを追加するときは li を複製し、番号・説明・配色・リンクを変更。正式リリース後は data-released を true に。 -->
+      <li class="entry" data-released="false" data-paper="#e4ebf6" data-ink="#315fba" data-accent="#a43d3d" data-description="ギタリストのためのコード探索・作曲支援。">
+        <button type="button" class="app-name" aria-pressed="false" aria-controls="detail">01.nari.</button>
+        <span class="destinations"><a data-destination="nari. — note" aria-label="nari. のnote" title="note（準備中）">N</a>/<a data-destination="nari. — App Store" aria-label="nari. のApp Store" title="App Store（準備中）">A</a></span>
+      </li>
+      <li class="entry" data-released="false" data-paper="#232B33" data-ink="#D5DDE4" data-accent="#CE8997" data-description="夜更かしのための偶発的なインターネット探索。">
+        <button type="button" class="app-name" aria-pressed="false" aria-controls="detail">02.yakanhikou.</button>
+        <span class="destinations"><a data-destination="yakanhikou. — note" aria-label="yakanhikou. のnote" title="note（準備中）">N</a>/<a data-destination="yakanhikou. — App Store" aria-label="yakanhikou. のApp Store" title="App Store（準備中）">A</a></span>
+      </li>
+    </ul>
+    <div id="detail" class="detail" aria-live="polite"><p></p></div>
+  </main>
+  <footer>
+    <nav aria-label="サポート・法務情報">
+      <a href="support.html">Contact</a><span aria-hidden="true">/</span>
+      <a href="privacy.html">Privacy Policy</a><span aria-hidden="true">/</span>
+      <a href="licenses.html">Licenses</a>
+    </nav>
+    <small>© PLAN N/A</small>
+  </footer>
 </div>
+<script>
+(() => {
+  const root = document.documentElement;
+  const brand = document.querySelector('.brand');
+  const wordmark = document.querySelector('.wordmark');
+  const detail = document.querySelector('#detail p');
+  const buttons = [...document.querySelectorAll('.app-name')];
+  let active = null;
+
+  // ロゴを実際の文字幅に合わせ、画面幅に収める。
+  function fitLogo() {
+    const available = brand.clientWidth;
+    if (!available) return;
+    wordmark.style.fontSize = '100px';
+    const width = wordmark.getBoundingClientRect().width;
+    if (width) wordmark.style.fontSize = `${(available - 2) * 100 / width}px`;
+  }
+  fitLogo();
+  if ('ResizeObserver' in window) new ResizeObserver(fitLogo).observe(brand);
+  else window.addEventListener('resize', fitLogo);
+  if (document.fonts) document.fonts.ready.then(fitLogo);
+
+  function showSelection() {
+    buttons.forEach(button => button.setAttribute('aria-pressed', String(button === active)));
+    const entry = active?.closest('.entry');
+    for (const key of ['paper', 'ink', 'accent']) {
+      if (entry) root.style.setProperty(`--${key}`, entry.dataset[key]);
+      else root.style.removeProperty(`--${key}`);
+    }
+    detail.textContent = entry ? entry.dataset.description + (entry.dataset.released === 'true' ? '' : '（公開準備中）') : '';
+  }
+  buttons.forEach(button => button.addEventListener('click', () => {
+    active = active === button ? null : button;
+    showSelection();
+  }));
+  document.querySelectorAll('[data-destination]').forEach(link => {
+    // 未確定URLは外部に飛ばさず、確定したURLだけ有効化する。
+    if (link.getAttribute('href')) {
+      link.title = link.dataset.destination;
+      return;
+    }
+    link.setAttribute('aria-disabled', 'true');
+    link.setAttribute('role', 'link');
+    link.setAttribute('aria-label', `${link.dataset.destination}（準備中）`);
+    link.addEventListener('click', () => { detail.textContent = `${link.dataset.destination} — 公開準備中`; });
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') { active = null; showSelection(); }
+  });
+})();
+</script>
 </body>
 </html>
