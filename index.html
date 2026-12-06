@@ -65,7 +65,7 @@ a:not([href]) { cursor: default; }
   gap: 2px .65em;
   list-style: none;
   margin: clamp(12px, 1.5vw, 25px) 0 0;
-  padding: 0 0 0 var(--index-inset, 0px);
+  padding: 0 0 0 var(--index-inset, 1.2vw);
   font-size: clamp(14px, 1.2vw, 19px);
   line-height: 1.6;
 }
@@ -78,9 +78,9 @@ a:not([href]) { cursor: default; }
 .destinations a[href]:hover { color: var(--accent); }
 .destinations a[aria-disabled="true"] { opacity: .62; }
 body[data-show-unreleased="false"] .entry[data-released="false"] { display: none; }
-.detail { min-height: 4.5em; font-size: clamp(12px, 1.05vw, 15px); line-height: 1.7; padding-top: 3px; padding-left: var(--detail-inset, 0px); overflow-wrap: anywhere; }
+.detail { min-height: 4.5em; font-size: clamp(12px, 1.05vw, 15px); line-height: 1.7; padding-top: 3px; padding-left: var(--detail-inset, 1.2vw); overflow-wrap: anywhere; }
 .detail p { margin: 0; }
-footer { display: flex; align-items: baseline; justify-content: space-between; gap: 10px 24px; flex-wrap: wrap; padding-top: 18px; padding-left: var(--footer-inset, 0px); font-size: 11px; line-height: 1.7; }
+footer { display: flex; align-items: baseline; justify-content: space-between; gap: 10px 24px; flex-wrap: wrap; padding-top: 18px; padding-left: var(--footer-inset, 1.2vw); font-size: 11px; line-height: 1.7; }
 footer nav { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 9px; }
 footer a { padding: 5px 0; color: var(--accent); transition: color .6s ease; }
 footer small { font-size: inherit; }
@@ -133,28 +133,55 @@ footer small { font-size: inherit; }
   const detail = document.querySelector('#detail p');
   const buttons = [...document.querySelectorAll('.app-name')];
   let active = null;
-  const measure = document.createElement('canvas').getContext('2d');
 
-  // CSSの文字枠ではなく、実際の字形の左端（インク端）を基準にする。
-  function inkInset(element, text) {
-    if (!measure || !element || !text) return 0;
+  // 実際に描画した文字の左端をピクセルから計測する。
+  // Safari等でTextMetricsの値が取得できない場合にも対応する。
+  const inkCanvas = document.createElement('canvas');
+  const inkContext = inkCanvas.getContext('2d', { willReadFrequently: true });
+  function inkInset(element, text, fallbackRatio = 0) {
+    if (!element || !text) return 0;
     const style = getComputedStyle(element);
-    measure.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
-    if ('fontKerning' in measure) measure.fontKerning = 'normal';
-    const left = measure.measureText(text).actualBoundingBoxLeft;
-    return Number.isFinite(left) ? -left : 0;
+    const size = parseFloat(style.fontSize);
+    const font = `${style.fontStyle} ${style.fontWeight} ${size}px ${style.fontFamily}`;
+    const fallback = size * fallbackRatio;
+    if (!inkContext || !Number.isFinite(size)) return fallback;
+    try {
+      const scale = Math.max(1, Math.min(4, 180 / size));
+      const origin = Math.ceil(size * scale) + 4;
+      inkCanvas.width = Math.ceil(origin + size * scale * 3);
+      inkCanvas.height = Math.ceil(size * scale * 3 + 8);
+      inkContext.scale(scale, scale);
+      inkContext.font = font;
+      inkContext.textAlign = 'left';
+      inkContext.textBaseline = 'alphabetic';
+      inkContext.fillStyle = '#000';
+      inkContext.fillText(Array.from(text)[0], origin / scale, 2 * size);
+      const {width, height} = inkCanvas;
+      const data = inkContext.getImageData(0, 0, width, height).data;
+      let left = width;
+      for (let y = 0; y < height; y++) {
+        for (let x = 0; x < left; x++) {
+          if (data[(y * width + x) * 4 + 3] >= 128) { left = x; break; }
+        }
+      }
+      if (left < width) {
+        const inset = (left - origin) / scale;
+        if (fallbackRatio === 0 || inset > size * .015) return inset;
+      }
+    } catch (_) { /* Canvasが制限されている場合は予備値を利用。 */ }
+    return fallback;
   }
   function alignInk() {
-    const left = inkInset(wordmark, 'P');
+    const left = inkInset(wordmark, 'P', .075);
     const first = buttons.find(button => button.getClientRects().length > 0);
     const contact = document.querySelector('footer nav a');
-    // 小さい文字自身のサイドベアリングも差し引く。
     for (const [name, element, text] of [
       ['index', first, first?.textContent],
       ['detail', detail, detail.textContent || 'ギ'],
       ['footer', contact, contact?.textContent]
     ]) {
-      root.style.setProperty(`--${name}-inset`, `${Math.max(0, left - inkInset(element, text))}px`);
+      const inset = Math.max(0, left - inkInset(element, text));
+      root.style.setProperty(`--${name}-inset`, `${inset}px`);
     }
   }
 
@@ -168,15 +195,24 @@ footer small { font-size: inherit; }
     while (high - low > 0.1) {
       const mid = (low + high) / 2;
       wordmark.style.fontSize = `${mid}px`;
-      if (wordmark.getBoundingClientRect().width <= target) low = mid;
+      const range = document.createRange();
+      range.selectNodeContents(wordmark);
+      const width = Math.max(wordmark.getBoundingClientRect().width, range.getBoundingClientRect().width);
+      if (width <= target) low = mid;
       else high = mid;
     }
     wordmark.style.fontSize = `${low}px`;
     alignInk();
   }
+  let fitFrame = 0;
+  function scheduleFit() {
+    cancelAnimationFrame(fitFrame);
+    fitFrame = requestAnimationFrame(fitLogo);
+  }
   fitLogo();
-  if ('ResizeObserver' in window) new ResizeObserver(fitLogo).observe(brand);
-  else window.addEventListener('resize', fitLogo);
+  if ('ResizeObserver' in window) new ResizeObserver(scheduleFit).observe(brand);
+  window.addEventListener('resize', scheduleFit);
+  window.addEventListener('pageshow', scheduleFit);
   if (document.fonts) document.fonts.ready.then(fitLogo);
 
   function showSelection() {
