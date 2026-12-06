@@ -1,0 +1,28 @@
+* { box-sizing: border-box; }
+:root { color-scheme: light; font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, "Hiragino Sans", sans-serif; color: #222; background: #fff; font-size: 15px; }
+body { margin: 0; }
+.site { width: min(calc(100% - 64px), 800px); margin-inline: auto; min-height: 100svh; display: flex; flex-direction: column; }
+header { padding-top: 48px; }
+h1, h2, p { margin: 0; }
+.wordmark { display: inline-block; color: inherit; font-size: 24px; font-weight: 600; letter-spacing: -.04em; text-decoration: none; }
+main { flex: 1; padding: 40px 0 56px; }
+.apps { display: flex; flex-direction: column; gap: 12px; }
+.banner { background: var(--banner-bg, #f2f3f5); color: var(--banner-fg, #222); padding: 26px 30px; min-height: 152px; }
+.banner h2 { font-size: 28px; font-weight: 600; line-height: 1.25; letter-spacing: -.035em; color: var(--banner-title, currentColor); overflow-wrap: anywhere; }
+.number { font-size: .66em; font-weight: 400; font-variant-numeric: tabular-nums; letter-spacing: 0; color: var(--banner-number, #666); margin-right: .35em; }
+.banner p { margin-top: 9px; font-size: 14px; line-height: 1.7; }
+.links { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 18px; font-size: 13px; color: var(--banner-link, #555); }
+.nari { --banner-bg: #f2f3f5; --banner-fg: #292929; --banner-title: #315fba; --banner-number: #666; --banner-link: #315fba; }
+.nari .links > :nth-child(2) { color: #aa3838; }
+.yakanhikou { --banner-bg: #232b33; --banner-fg: #d5dde4; --banner-title: #d5dde4; --banner-number: #a4adb6; --banner-link: #ce8997; }
+a { color: inherit; text-underline-offset: 3px; overflow-wrap: anywhere; }
+a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+footer { padding: 22px 0 32px; font-size: 12px; color: #666; }
+footer nav { display: flex; flex-wrap: wrap; gap: 12px 22px; }
+footer a { text-decoration: underline; }
+footer small { display: block; margin-top: 14px; font-size: inherit; }
+h1 { font-size: 28px; line-height: 1.35; font-weight: 600; }
+.description, .notice { margin-top: 20px; max-width: 42em; line-height: 1.8; }
+.notice { color: #666; font-size: 14px; }
+.section { margin-top: 28px; }
+@media (max-width: 520px) { .site { width: calc(100% - 32px); } header { padding-top: 32px; } main { padding-top: 30px; } .banner { padding: 22px 18px; } .banner h2 { font-size: 25px; } }
