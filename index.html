@@ -8,8 +8,9 @@
 <style>
 :root {
   --paper: #fff;
-  --ink: #161616;
-  --accent: #161616;
+  --ink: #4D4D4D;
+  --accent: #4D4D4D;
+  --logo: var(--ink);
   --motion: .75s;
   --font-ui: Helvetica, Arial, "Hiragino Sans", "Yu Gothic", sans-serif;
   --font-logo: var(--font-ui);
@@ -38,6 +39,8 @@ main { flex: 1; display: flex; flex-direction: column; justify-content: center; 
   width: max-content;
   max-width: none;
   font-family: var(--font-logo);
+  color: var(--logo);
+  transition: color .6s ease;
   font-size: 18cqw;
   font-weight: 700;
   line-height: .98;
@@ -102,7 +105,7 @@ footer small { font-size: inherit; }
     </header>
     <ul class="index" aria-label="アプリ一覧">
       <!-- アプリを追加するときは li を複製し、番号・説明・配色・リンクを変更。正式リリース後は data-released を true に。 -->
-      <li class="entry" data-released="false" data-paper="#FFFFFF" data-ink="#4D4D4D" data-accent="#507CA8" data-description="ギタリストのためのコード探索・作曲支援。">
+      <li class="entry" data-released="false" data-paper="#FFFFFF" data-ink="#4D4D4D" data-accent="#507CA8" data-logo="#507CA8" data-description="ギタリストのためのコード探索・作曲支援。">
         <button type="button" class="app-name" aria-pressed="false" aria-controls="detail">01.nari.</button>
         <span class="destinations"><a data-destination="nari. — note" aria-label="nari. のnote" title="note（準備中）">N</a>/<a data-destination="nari. — App Store" aria-label="nari. のApp Store" title="App Store（準備中）">A</a></span>
       </li>
@@ -158,6 +161,8 @@ footer small { font-size: inherit; }
       if (entry) root.style.setProperty(`--${key}`, entry.dataset[key]);
       else root.style.removeProperty(`--${key}`);
     }
+    if (entry?.dataset.logo) root.style.setProperty('--logo', entry.dataset.logo);
+    else root.style.removeProperty('--logo');
     detail.textContent = entry ? entry.dataset.description + (entry.dataset.released === 'true' ? '' : '（公開準備中）') : '';
   }
   buttons.forEach(button => button.addEventListener('click', () => {
