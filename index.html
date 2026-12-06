@@ -11,8 +11,10 @@
   --ink: #161616;
   --accent: #161616;
   --motion: .75s;
+  --font-ui: -apple-system, BlinkMacSystemFont, system-ui, "Hiragino Sans", "Yu Gothic", sans-serif;
+  --font-logo: var(--font-ui);
   color-scheme: light;
-  font-family: Arial, Helvetica, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-family: var(--font-ui);
 }
 * { box-sizing: border-box; }
 body {
@@ -35,6 +37,7 @@ main { flex: 1; display: flex; flex-direction: column; justify-content: center; 
   margin: 0;
   width: max-content;
   max-width: none;
+  font-family: var(--font-logo);
   font-size: 18cqw;
   font-weight: 800;
   line-height: .98;
@@ -45,10 +48,12 @@ a, button { color: inherit; }
 a { text-decoration: none; }
 button { font: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 a[href]:hover, button:hover { text-decoration: underline; text-underline-offset: .18em; }
-.wordmark a[href]:hover { color: var(--accent); text-decoration-thickness: .035em; text-underline-offset: .055em; }
+.wordmark a[href]:hover { color: inherit; text-decoration-thickness: .035em; text-underline-offset: .055em; }
 a:not([href]) { cursor: default; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .index {
+  color: var(--accent);
+  transition: color .6s ease;
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -72,7 +77,7 @@ body[data-show-unreleased="false"] .entry[data-released="false"] { display: none
 .detail p { margin: 0; }
 footer { display: flex; align-items: baseline; justify-content: space-between; gap: 10px 24px; flex-wrap: wrap; padding-top: 18px; font-size: 11px; line-height: 1.7; }
 footer nav { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 9px; }
-footer a { padding: 5px 0; }
+footer a { padding: 5px 0; color: var(--accent); transition: color .6s ease; }
 footer small { font-size: inherit; }
 @media (max-width: 540px) {
   .site { padding: 14px; }
@@ -95,7 +100,7 @@ footer small { font-size: inherit; }
     </header>
     <ul class="index" aria-label="アプリ一覧">
       <!-- アプリを追加するときは li を複製し、番号・説明・配色・リンクを変更。正式リリース後は data-released を true に。 -->
-      <li class="entry" data-released="false" data-paper="#e4ebf6" data-ink="#315fba" data-accent="#a43d3d" data-description="ギタリストのためのコード探索・作曲支援。">
+      <li class="entry" data-released="false" data-paper="#FFFFFF" data-ink="#4D4D4D" data-accent="#507CA8" data-description="ギタリストのためのコード探索・作曲支援。">
         <button type="button" class="app-name" aria-pressed="false" aria-controls="detail">01.nari.</button>
         <span class="destinations"><a data-destination="nari. — note" aria-label="nari. のnote" title="note（準備中）">N</a>/<a data-destination="nari. — App Store" aria-label="nari. のApp Store" title="App Store（準備中）">A</a></span>
       </li>
