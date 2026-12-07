@@ -26,3 +26,11 @@ h1 { font-size: 28px; line-height: 1.35; font-weight: 600; }
 .notice { color: #666; font-size: 14px; }
 .section { margin-top: 28px; }
 @media (max-width: 520px) { .site { width: calc(100% - 32px); } header { padding-top: 32px; } main { padding-top: 30px; } .banner { padding: 22px 18px; } .banner h2 { font-size: 25px; } }
+
+/* Legal pages: keep the existing type and layout; add only text rhythm. */
+.legal-content { line-height: 1.8; }
+.legal-content .app-policy { margin-top: 36px; font-size: 22px; font-weight: 600; }
+.legal-content h3 { margin: 0 0 8px; font-size: 15px; font-weight: 600; }
+.legal-content p + p { margin-top: 8px; }
+.legal-content ul { margin: 8px 0 0; padding-left: 1.4em; }
+.legal-content .section { max-width: 42em; }
