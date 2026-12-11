@@ -96,18 +96,17 @@ footer small { font-size: inherit; }
 </style>
 </head>
 <!-- true = 開発中のアプリも表示（現状はデザイン確認用）。false = リリース済みだけ表示。 -->
-<body data-show-unreleased="true">
+<body data-show-unreleased="false">
 <div class="site">
   <main>
     <header class="brand">
-      <!-- URL確定後、各 a タグに href="実際のURL" を追加。 -->
-      <h1 class="wordmark" aria-label="PLAN N/A">PLAN <a href="https://note.com/planna_apps" data-destination="PLAN N/A 公式note" aria-label="PLAN N/A 公式note" title="PLAN N/A 公式note">N</a>/<a data-destination="PLAN N/A App Storeデベロッパーページ" aria-label="PLAN N/A App Storeデベロッパーページ" title="App Storeデベロッパーページ（準備中）">A</a></h1>
+      <h1 class="wordmark" aria-label="PLAN N/A">PLAN <a href="https://note.com/planna_apps" data-destination="PLAN N/A 公式note" aria-label="PLAN N/A 公式note" title="PLAN N/A 公式note">N</a>/<a href="https://apps.apple.com/jp/developer/ryusuke-nawa/id6844338989" data-destination="PLAN N/A App Storeデベロッパーページ" aria-label="PLAN N/A App Storeデベロッパーページ" title="PLAN N/A App Storeデベロッパーページ">A</a></h1>
     </header>
     <ul class="index" aria-label="アプリ一覧">
       <!-- アプリを追加するときは li を複製し、番号・説明・配色・リンクを変更。正式リリース後は data-released を true に。 -->
-      <li class="entry" data-released="false" data-paper="#FFFFFF" data-ink="#4D4D4D" data-accent="#507CA8" data-logo="#507CA8" data-description="フィジカルギタリストのための作曲支援ツール">
+      <li class="entry" data-released="true" data-paper="#FFFFFF" data-ink="#4D4D4D" data-accent="#507CA8" data-logo="#507CA8" data-description="フィジカルギタリストのための作曲支援ツール">
         <button type="button" class="app-name" aria-pressed="false" aria-controls="detail">01.nari.</button>
-        <span class="destinations"><a href="https://note.com/planna_apps" data-destination="PLAN N/A 公式note（nari.の記事は準備中）" aria-label="PLAN N/A 公式note（nari.の記事は準備中）" title="PLAN N/A 公式note（nari.の記事は準備中）">N</a>/<a data-destination="nari. — App Store" aria-label="nari. のApp Store" title="App Store（準備中）">A</a></span>
+        <span class="destinations"><a href="https://note.com/planna_apps/n/n3e6726dafa70?app_launch=false" data-destination="nari. — note" aria-label="nari. のnote記事" title="nari. — note">N</a>/<a href="https://apps.apple.com/jp/app/nari/id6844557549" data-destination="nari. — App Store" aria-label="nari. のApp Store" title="nari. — App Store">A</a></span>
       </li>
       <li class="entry" data-released="false" data-paper="#232B33" data-ink="#D5DDE4" data-accent="#CE8997" data-description="夜更かしのための偶発的なインターネット探索。">
         <button type="button" class="app-name" aria-pressed="false" aria-controls="detail">02.yakanhikou.</button>
